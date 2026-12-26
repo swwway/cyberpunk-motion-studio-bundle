@@ -9,7 +9,7 @@ Episode assembly and the final mix are Showrunner's (bible §6–7). MultStudio 
 - Silence before the barb: music hard-muted for at least `whiplash_music_mute_ms` (140 ms), the barb lands inside it; a 55 Hz hit may mark the turn (`synth_score.py` does both).
 
 ## 2. Tools
-- Python DSP with `$AUDIO_PY` (never `Tone.Offline` in Node): `scripts/cyber/audio/walk_sfx.py` (steps on contact frames + city hum; its contact frames copy `walk.ts` — update them with the shot), `synth_score.py` (120 BPM synth, the mute and the 55 Hz hit), `scripts/formats/make_symbols_score.py` (pad, shimmer, a whoosh on every star wipe). CC0 packs: `public/sfx/kenney-*`.
+- Python DSP with `$AUDIO_PY` (never `Tone.Offline` in Node): `scripts/cyber/audio/synth_score.py` (120 BPM synth, the mute and the 55 Hz hit), `scripts/formats/make_symbols_score.py` (pad, shimmer, a whoosh on every star wipe). CC0 packs: `public/sfx/kenney-*`; steps on contact frames — `kenney-impact-sounds/Audio/footstep_*.ogg`.
 - Loudness after the render: −14 LUFS, −1 dBTP (`ffmpeg loudnorm`).
 
 ## 3. Future voice

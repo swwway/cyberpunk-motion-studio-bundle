@@ -4,7 +4,9 @@ usage: python -I joint_speed.py joints.json out.png [joint ...] [--lag parent:ch
 joints.json: {"fps": 30, "joints": {"name": [[x, y], ...]}} — screen px, one point per frame.
 Prints per joint: max speed, dead holds (< HOLD_V px/f for >= HOLD_F frames), pops (|accel| > POP_K x median
 and > POP_MIN), fast frames (> FAST_V px/f: smear candidates); per --lag pair: frames by which the child trails
-the parent (peak of the cross-correlation of their speeds within +-12 frames — read it together with the graph).
+the parent (peak of the normalised cross-correlation of their speeds within +-12 frames — read it together with
+the graph).
+Frame 0 has no speed of its own and repeats frame 1: a zero there pulls every lag to 0 and reads as a pop.
 Thresholds are starting values; tune them on probes the owner approved.
 """
 import json
@@ -32,7 +34,16 @@ def runs(mask):
 
 def speed(points):
     p = np.asarray(points, float)
-    return np.r_[0.0, np.linalg.norm(np.diff(p, axis=0), axis=1)]
+    v = np.linalg.norm(np.diff(p, axis=0), axis=1)
+    return np.r_[v[:1], v] if len(v) else np.zeros(len(p))
+
+
+def likeness(x, y, shift):
+    n = len(x)
+    p, q = x[max(0, -shift) : n - max(0, shift)], y[max(0, shift) : n - max(0, -shift)]
+    p, q = p - p.mean(), q - q.mean()
+    scale = np.linalg.norm(p) * np.linalg.norm(q)
+    return float(np.dot(p, q) / scale) if scale else 0.0
 
 
 def main():
@@ -53,12 +64,8 @@ def main():
         ax.plot(v, lw=1.2, label=name)
     for a, b in lags:
         x, y = speed(joints[a]), speed(joints[b])
-        x, y = x - x.mean(), y - y.mean()
-        n = len(x)
-        lag = max(
-            range(-MAX_LAG, MAX_LAG + 1),
-            key=lambda s: float(np.dot(x[max(0, -s) : n - max(0, s)], y[max(0, s) : n - max(0, -s)])),
-        )
+        reach = min(MAX_LAG, len(x) // 2)
+        lag = max(sorted(range(-reach, reach + 1), key=abs), key=lambda s: likeness(x, y, s))
         print(f"lag {a} -> {b}: {lag} f")
     ax.set_xlabel(f"frame ({data.get('fps', 30)} fps)")
     ax.set_ylabel("speed, px/frame")
