@@ -1,6 +1,6 @@
 """Joint-speed graph of a rig shot (role 05 §2).
 
-usage: /root/.venvs/motion/bin/python -I joint_speed.py joints.json out.png [joint ...] [--lag parent:child ...]
+usage: python -I joint_speed.py joints.json out.png [joint ...] [--lag parent:child ...]
 joints.json: {"fps": 30, "joints": {"name": [[x, y], ...]}} — screen px, one point per frame.
 Prints per joint: max speed, dead holds (< HOLD_V px/f for >= HOLD_F frames), pops (|accel| > POP_K x median
 and > POP_MIN), fast frames (> FAST_V px/f: smear candidates); per --lag pair: frames by which the child trails

@@ -30,12 +30,14 @@ Claude Code skill `cyberpunk-motion-studio` and agent `mult-director` for a face
 
 ## Install and sync
 
-This repository is the source; Remotion keeps a copy. Change it here, then copy into MultStudio's worktree (the main checkout `/root/projects/Remotion` is Showrunner's) and push `mult:main`:
+This repository is the source; Remotion keeps a copy. Change it here, then copy into MultStudio's worktree (the main checkout is Showrunner's) and push `mult:main`:
 
 ```bash
-rsync -a --delete --exclude .git --exclude .gitignore --exclude ВХОДЯЩИЕ.md ./ /root/projects/Remotion-mult/.claude/skills/cyberpunk-motion-studio/
-cp agents/mult-director.md /root/projects/Remotion-mult/.claude/agents/mult-director.md
+rsync -a --delete --exclude .git --exclude .gitignore --filter=':- .gitignore' ./ "$REMOTION_MULT"/.claude/skills/cyberpunk-motion-studio/
+cp agents/mult-director.md "$REMOTION_MULT"/.claude/agents/mult-director.md
 ```
+
+`$REMOTION_MULT` and the other names of this kind are the paths of your machine: write them once into `MOTION_STUDIO_STATE.md`, section «Machine».
 
 `specs/tokens.json` is imported by Remotion code: add keys, never rename or remove them.
 
@@ -44,3 +46,7 @@ cp agents/mult-director.md /root/projects/Remotion-mult/.claude/agents/mult-dire
 - **Kept:** palette, safe zone, transitions without cross-dissolves, viseme map, 7-axis scoring (rebuilt around motion), springs, audio-mix numbers for the future voice.
 - **New:** 8 shot types and the 30 s template; waist-up rig, hand and boot inserts, interlocutor kit, world kit; motion sources (100STYLE, CMU, MediaPipe); motion QA by clips, joint-speed graphs and onion skins; agent `mult-director`.
 - **Removed:** the full-height walk as a shot (only a far silhouette), the 3D cosmos as the default (now a variant), Piper and non-commercial voices, the 4-stage protocol, the 700×800 bust rig and the suit outfit, rhubarb and WhisperX as aligners.
+
+## License
+
+[MIT](LICENSE). The Remotion project itself, its code and the series bible are not in this repository. Remotion is a separate product with [its own license](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md). The pictures in `assets/refs/` are AI-generated. Raw motion data are not included; the terms of their sources are in `SKILL.md`, «Motion sources». The walk numbers in `specs/tokens.json` (`motion.walk_100style`) are measured on the 100STYLE Dataset by Ian Mason and stay under CC BY 4.0.

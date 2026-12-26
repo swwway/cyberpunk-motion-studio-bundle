@@ -13,7 +13,7 @@ Source of truth — the series bible, Remotion `docs/series/bibliya-formata.md`.
 - 8 shot types: 1 boots · 2 profile walk · 3 two waist-up · 4 hand · 5 dive · 6 reaction · 7 far silhouette · 8 CTA. Each is a 3 s probe the owner approves once, then reused.
 
 ## Pipeline
-script (Showrunner + owner) → storyboard (MultStudio + `mult-director`) → animatic (Showrunner, owner approves the rhythm) → library shots (MultStudio) → assembly and sound (Showrunner) → owner's Telegram as a file → publish on the owner's yes. Tasks: issues labelled `сессия:MultStudio` (`hq/runbooks/tasks.md`), report as a comment.
+script (Showrunner + owner) → storyboard (MultStudio + `mult-director`) → animatic (Showrunner, owner approves the rhythm) → library shots (MultStudio) → assembly and sound (Showrunner) → owner's Telegram as a file → publish on the owner's yes. Tasks: issues labelled `сессия:MultStudio`, report as a comment.
 
 ## Hard rules
 1. Knees and elbows never in frame, no full-height step («ужасно, безжизненно»). Steps — boot close-up; body — profile or waist-up, hands in pockets; gesture — one hand close-up; full height — only a far silhouette.
@@ -42,13 +42,14 @@ Rules: `specs/01` style, `02` rig, `03` world. Numbers: `specs/tokens.json` — 
 |---|---|
 | 100STYLE `HandsInPockets_FW`, `data/motion/100style/`, numbers — tokens `motion.walk_100style`: the walk of shot 2 | CC BY 4.0, caption line «Движение: 100STYLE Dataset — Ian Mason (CC BY 4.0)»; owner against it → CMU |
 | CMU Mocap DB, BVH into `data/motion/cmu/`: ordinary body moves | free for all uses, no credit, don't resell the data |
-| Higgsfield clips → MediaPipe curves, `/root/projects/Remotion/out/motion-ref/` + README: face, snap, reaction, steps, coat | new clips cost money — owner's yes |
+| Higgsfield clips → MediaPipe curves, `$REMOTION/out/motion-ref/` + README: face, snap, reaction, steps, coat | new clips cost money — owner's yes |
 | Mixamo | NOT VERIFIED (403) — don't use |
 
 Commands and retargeting — roles/02 §6.
 
 ## Paths and traps
 - v1 `src/components`, `src/scenes`, `data/` live in `src/cyber/`; new parts — `src/series/kit/`; QA — `out/cyber/qa/` (not in git); state — `MOTION_STUDIO_STATE.md` in the repo root, from the template here.
-- Worktree `/root/projects/Remotion-mult`, branch `mult`, its own `npm ci`; push `mult:main` only when 0 behind. Renders and QA go to the worktree's own `out/` (git-ignored): `joints.mjs` imports `src/` relatively, so in main's `out/` it would measure main's rig, not yours. Read-only by absolute path in `/root/projects/Remotion`: `out/motion-ref/`, `whisper.cpp/`. Never write to `/root/projects/Remotion` — that checkout is Showrunner's.
+- `$REMOTION` is the main checkout, `$REMOTION_MULT` MultStudio's worktree, `$MOTION_PY` a Python with mediapipe, OpenCV and matplotlib, `$AUDIO_PY` a Python with numpy, scipy and soundfile. Their values are in `MOTION_STUDIO_STATE.md`, section «Machine»: put them in place of the names in commands.
+- Worktree `$REMOTION_MULT`, branch `mult`, its own `npm ci`; push `mult:main` only when 0 behind. Renders and QA go to the worktree's own `out/` (git-ignored): `joints.mjs` imports `src/` relatively, so in main's `out/` it would measure main's rig, not yours. Read-only by absolute path in `$REMOTION`: `out/motion-ref/`, `whisper.cpp/`. Never write to `$REMOTION` — that checkout is Showrunner's.
 - `src/Root.tsx` is shared with Showrunner: one registry file under `src/series/kit/`, imported into Root once.
 - Money, credits, messages to people — only on the owner's yes in this session's window; a relayed yes doesn't count.

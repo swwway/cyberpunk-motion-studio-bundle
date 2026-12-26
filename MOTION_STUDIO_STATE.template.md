@@ -3,9 +3,19 @@
 MultStudio's anchor in the Remotion repo root: read at session start, update after every task.
 
 - **Skill:** `cyberpunk-motion-studio` 2.0 (copy of swwway/cyberpunk-motion-studio-bundle@`<commit>`)
-- **Worktree:** `/root/projects/Remotion-mult`, branch `mult`; last push to main: `<commit>`
+- **Worktree:** `$REMOTION_MULT`, branch `mult`; last push to main: `<commit>`
 - **Open issues:** `#…`
 - **Engine:** Remotion + SVG, `1080x1920`, `30fps`; CPU-only server (WebGL: default `--gl` or `swangle`)
+
+## Machine
+
+| Name in the skill | Here |
+|---|---|
+| `$REMOTION` — main checkout of the Remotion project | |
+| `$REMOTION_MULT` — MultStudio's worktree | |
+| `$MOTION_PY` — Python with mediapipe, OpenCV, matplotlib | |
+| `$AUDIO_PY` — Python with numpy, scipy, soundfile | |
+| Telegram bot for clips: where its token and chat are kept | |
 
 ## Shot-type library (bible §5)
 

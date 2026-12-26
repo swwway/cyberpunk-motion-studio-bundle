@@ -3,7 +3,7 @@
 A probe or shot is done when the checks below pass, every axis scores ≥ 8 and the owner has watched the clip. Work in `out/cyber/qa/<shot>/` (not in git), commands from the repo root; `IN` is the render.
 
 ## 1. Short clips to the owner
-Each probe (3 s) and each fix goes to the owner's Telegram as a file: `sendDocument` with `disable_content_type_detection=true`, ≤ 50 MB; bot and variables — `~/.claude/memory/telegram-video-as-file.md`; never `getUpdates` with that token. Caption in 1–2 lines: what it is, what changed, what wasn't checked. The owner watching the clip is the final motion check.
+Each probe (3 s) and each fix goes to the owner's Telegram as a file: `sendDocument` with `disable_content_type_detection=true`, ≤ 50 MB; bot — `MOTION_STUDIO_STATE.md`, section «Machine»; never `getUpdates` with that token. Caption in 1–2 lines: what it is, what changed, what wasn't checked. The owner watching the clip is the final motion check.
 
 ## 2. Joint-speed graphs — is it alive
 Rigs are pure functions of the frame, so joints are exported exactly, not tracked.
@@ -24,7 +24,7 @@ for (let f = 0; f < WALK_FRAMES; f++) {
 process.stdout.write(JSON.stringify({ fps: 30, joints: out }));
 ```
 2. `npx esbuild out/cyber/qa/<shot>/joints.mjs --bundle --platform=node --format=esm --log-level=warning --outfile=out/cyber/qa/<shot>/joints.bundle.mjs && node out/cyber/qa/<shot>/joints.bundle.mjs > out/cyber/qa/<shot>/joints.json` (≈1 s; node alone can't load the `.tsx` imports).
-3. `/root/.venvs/motion/bin/python -I .claude/skills/cyberpunk-motion-studio/tools/joint_speed.py out/cyber/qa/<shot>/joints.json out/cyber/qa/<shot>/speed.png pelvis chest forehead hemNear fingers --lag pelvis:hemNear chest:forehead` — a PNG plus per joint: max speed, dead holds, pops, lags.
+3. `$MOTION_PY -I .claude/skills/cyberpunk-motion-studio/tools/joint_speed.py out/cyber/qa/<shot>/joints.json out/cyber/qa/<shot>/speed.png pelvis chest forehead hemNear fingers --lag pelvis:hemNear chest:forehead` — a PNG plus per joint: max speed, dead holds, pops, lags.
 
 Reading: a body part near 0 for ≥ 8 frames outside a planned hold is a dead hold (planted feet are meant to be 0); parent and child curves lying on each other — no overlap; the coat hem must trail the hip by 3–4 frames; spikes (`pops`) — pose jumps; flat plateaus — linear spacing; a part faster than ≈30 px/frame wants a smear. Starting thresholds; tune them on approved probes. Calibration — `CyberWalkTest`, which the owner called lifeless: the body is dead from frame 126 for 60+ frames, the hem trails by 7–8 frames.
 
